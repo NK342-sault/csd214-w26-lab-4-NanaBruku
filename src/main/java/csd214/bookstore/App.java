@@ -85,6 +85,8 @@ public class App {
         System.out.println("4. Ticket");
         System.out.println("5. Pen");
         System.out.println("6. Notebook");
+        System.out.println("7. Action Game");
+        System.out.println("8. RPG Game");
         System.out.println("99. Back");
 
         int choice = getIntInput();
@@ -158,6 +160,13 @@ public class App {
                     nEnt.setName(nPojo.getPageCount() + "pg " + nPojo.getBrand() + " Notebook");
                     em.persist(nEnt);
                     break;
+                case 7:
+                    ActionGame aPojo = new  ActionGame();
+                    aPojo.initialize(input);
+                    ActionGameEntity aEnt = new ActionGameEntity();
+                    aEnt.setPlatform(aPojo.getPlatform());
+                    aEnt.setPrice(aPojo.getPrice());
+                    em.persist(aEnt);
                 default:
                     System.out.println("Invalid type.");
             }
